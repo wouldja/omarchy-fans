@@ -4,12 +4,16 @@ import Quickshell
 import Quickshell.Io
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 import "Model.js" as Model
 
 Panel {
   id: root
   moduleName: "io.github.wouldja.fans"
   ipcTarget: "io.github.wouldja.fans"
+
+  readonly property color ink: bar ? bar.foreground : Commons.Color.foreground
+  readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
 
   property bool available: false
   property string mode: "auto"
@@ -254,8 +258,8 @@ Panel {
               cpuRpm: root.cpuRpm
             })
             detail: "1.1.0"
-            foreground: root.bar.foreground
-            fontFamily: root.bar.fontFamily
+            foreground: root.ink
+            fontFamily: root.fontFamily
             iconComponent: heroIcon
           }
 
@@ -267,8 +271,8 @@ Panel {
                 ? "    GPU " + (root.gpuTemp > 0 ? root.gpuTemp + "°C" : "—")
                   + (root.gpuRpm > 0 ? "  " + root.gpuRpm + " rpm" : "")
                 : "")
-            color: root.bar.foreground
-            font.family: root.bar.fontFamily
+            color: root.ink
+            font.family: root.fontFamily
             font.pixelSize: Style.font.caption
             font.bold: true
             elide: Text.ElideRight
@@ -279,8 +283,8 @@ Panel {
             width: parent.width
             wrapMode: Text.Wrap
             text: "The fan controller is not loaded, so these controls cannot reach the fans yet."
-            color: Qt.darker(root.bar.foreground, 1.4)
-            font.family: root.bar.fontFamily
+            color: Qt.darker(root.ink, 1.4)
+            font.family: root.fontFamily
             font.pixelSize: Style.font.caption
           }
 
@@ -301,8 +305,8 @@ Panel {
                 width: modeGrid.cellWidth
                 text: modelData.label
                 fontSize: Style.font.caption
-                foreground: root.bar.foreground
-                fontFamily: root.bar.fontFamily
+                foreground: root.ink
+                fontFamily: root.fontFamily
                 horizontalPadding: Style.spacing.sm
                 verticalPadding: Style.space(3)
                 bordered: true
@@ -368,8 +372,8 @@ Panel {
     Text {
       textFormat: Text.PlainText
       text: root.iconGlyph
-      color: root.bar.foreground
-      font.family: root.bar.fontFamily
+      color: root.ink
+      font.family: root.fontFamily
       font.pixelSize: Style.font.title
     }
   }
@@ -397,8 +401,8 @@ Panel {
       PanelSectionHeader {
         id: header
         text: sliderSection.title
-        foreground: root.bar.foreground
-        fontFamily: root.bar.fontFamily
+        foreground: root.ink
+        fontFamily: root.fontFamily
         anchors.left: parent.left
         anchors.verticalCenter: parent.verticalCenter
       }
@@ -407,8 +411,8 @@ Panel {
         id: valueLabel
         textFormat: Text.PlainText
         text: sliderSection.valueText
-        color: Qt.darker(root.bar.foreground, 1.4)
-        font.family: root.bar.fontFamily
+        color: Qt.darker(root.ink, 1.4)
+        font.family: root.fontFamily
         font.pixelSize: Style.font.caption
         font.bold: true
         anchors.right: parent.right
@@ -421,7 +425,7 @@ Panel {
       width: parent.width
       height: slider.implicitHeight
       hasCursor: root.cursorActive && root.focusSection === sliderSection.sectionId
-      foreground: root.bar.foreground
+      foreground: root.ink
       outline: true
 
       PanelSlider {
